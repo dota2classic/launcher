@@ -3,6 +3,8 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
+    <!-- Keep the subprocess compatible with the same older Windows 10 builds. -->
+    <CETCompat>false</CETCompat>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>d2c-steam-bridge</AssemblyName>
   </PropertyGroup>

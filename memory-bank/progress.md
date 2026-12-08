@@ -1,5 +1,7 @@
 # Progress
 
+8 December 2026: prepared CET compatibility workaround for both Windows executable projects. Affected-PC confirmation pending; error 0x80131506 is not specific to CET. Installer and portable use the same published application; changing the installer alone cannot fix CLR initialization.
+
 27 November 2026: fixed SECRET admission/chat selection for decline and load-failure cooldowns. Reasons 0/1 keep IsBanned for queue blocking but do not set IsSecretEligible. Missing or unknown reasons fail closed for SECRET.
 
 20 November 2026: updated Store/Plus buy and renew destination to @DotaClassicPlusBot. Existing installed launcher versions require an application update to receive this URL change.

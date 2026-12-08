@@ -2,6 +2,8 @@
 
 ## Current State
 
+8 December 2026: investigating launcher 1.7.5 startup failure on Windows 10 19045.2846 (CLR 0x80131506). Launcher and SteamBridge opt out of CET via CETCompat=false, following dotnet/runtime#108589. This removes application shadow-stack protection; no system-wide mitigation settings change. Verification on the affected OS remains required before claiming the reported crash fixed.
+
 27 November 2026: queue cooldowns (decline/load failure, reasons 0/1) keep the public chat and do not grant SECRET. Party snapshots retain the numeric ban reason separately from the active-ban flag, so ordinary matchmaking still observes the cooldown.
 
 27 November 2026: the launcher follows server mode 14 availability and applies the ban and bot-verification conditions before selecting SECRET. The chat switches to the authenticated player’s discussion using the party snapshot.
