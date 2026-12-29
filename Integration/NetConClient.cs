@@ -60,7 +60,7 @@ public sealed class NetConClient : IDisposable
             var reader = new StreamReader(_tcp!.GetStream());
             while (!ct.IsCancellationRequested)
             {
-                var line = await reader.ReadLineAsync(ct);
+                var line = await reader.ReadLineAsync().WaitAsync(ct);
                 if (line == null) break; // server closed connection
                 LineReceived?.Invoke(line);
             }

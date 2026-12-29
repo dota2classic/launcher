@@ -15,7 +15,6 @@ using d2c_launcher.Services;
 using d2c_launcher.ViewModels;
 using d2c_launcher.Views;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Toolkit.Uwp.Notifications;
 
 namespace d2c_launcher;
 
@@ -26,6 +25,9 @@ public partial class App : Application
 
     /// <summary>Hardware ID computed at startup. Set by Program.Main before Avalonia starts.</summary>
     public static string Hwid { get; set; } = "unknown";
+
+    /// <summary>In-process activation callback invoked by ToastNotificationService on Windows 7.</summary>
+    public static Action<string>? OnToastActivated { get; set; }
 
     private ServiceProvider? _services;
     private MainWindow? _mainWindow;
@@ -171,16 +173,12 @@ public partial class App : Application
             else
                 desktop.MainWindow = _mainWindow;
 
-            // Handle protocol URL passed as initial arg (e.g. launched via d2c:// link).
             var protocolArg = Array.Find(args, a => a.StartsWith("d2c://", StringComparison.OrdinalIgnoreCase));
             if (protocolArg != null)
                 HandleActivationArgument(ShowMainWindow, mainVm, protocolArg, restoreWindow: true);
 
-            // All external activations (toast callback, startup args, second-instance forwarding)
-            // are normalized to an activation argument and routed through the same handler.
-            ToastNotificationManagerCompat.OnActivated += e =>
+            OnToastActivated = launchArg =>
             {
-                var launchArg = e.Argument;
                 Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 {
                     HandleActivationArgument(
@@ -191,10 +189,6 @@ public partial class App : Application
                 });
             };
 
-            // Handle messages forwarded from second instances.
-            // "__show__" means a second launch with no args — restore from tray.
-            // d2c:// URLs are extracted from the forwarded argv payload and routed the same
-            // way as in-process toast activations.
             if (SingleInstance != null)
             {
                 SingleInstance.OnMessageReceived += msg =>
@@ -224,6 +218,7 @@ public partial class App : Application
 
             desktop.Exit += (_, _) =>
             {
+                OnToastActivated = null;
                 steamManager.Dispose();
                 queueSocket.Dispose();
                 _services.Dispose();

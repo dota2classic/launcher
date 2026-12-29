@@ -1,8 +1,16 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Net.Http;
+using System.Net.Sockets;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
+using System.Threading.Tasks;
+using Org.BouncyCastle.Security;
+using Org.BouncyCastle.Tls;
+using Org.BouncyCastle.Tls.Crypto.Impl.BC;
 using Steamworks;
 
 namespace d2c_steam_bridge;
@@ -12,7 +20,7 @@ internal static class Program
     private static readonly TimeSpan AuthTicketTimeout = TimeSpan.FromSeconds(8);
     private const string DefaultWebApiIdentity = "dotaclassic.ru";
     private const string WebApiIdentityEnvVar = "D2C_STEAM_WEBAPI_IDENTITY";
-    private const string BackendBaseUrl = "https://api.dotaclassic.ru/";
+    private const string BackendBaseUrl = "https://" + "api.dotaclassic.ru/";
     private static Callback<GetTicketForWebApiResponse_t>? _getTicketResponse;
     private static ManualResetEventSlim? _ticketReady;
     private static string? _ticketHex;
@@ -26,6 +34,7 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+
         var hwid = ParseHwid(args);
         try
         {
@@ -39,20 +48,25 @@ internal static class Program
             bool initOk = false;
             for (var attempt = 0; attempt < 3; attempt++)
             {
-                if (SteamAPI.Init())
+                var initResult = SteamAPI.InitEx(out var initErr);
+                if (initResult == ESteamAPIInitResult.k_ESteamAPIInitResult_OK)
                 {
                     initOk = true;
                     break;
                 }
                 if (attempt < 2)
                 {
-                    Log("warn", $"SteamAPI.Init() failed (attempt {attempt + 1}/3), retrying in 1 s...");
+                    Log("warn", $"SteamAPI.InitEx() failed ({initResult}): {initErr} (attempt {attempt + 1}/3), retrying in 1 s...");
                     Thread.Sleep(1000);
+                }
+                else
+                {
+                    Log("error", $"SteamAPI.InitEx() failed ({initResult}): {initErr}");
                 }
             }
             if (!initOk)
             {
-                Log("error", "SteamAPI.Init() failed after 3 attempts — Steam is running but init returned false.");
+                Log("error", "SteamAPI.InitEx() failed after 3 attempts — Steam is running but init did not succeed.");
                 WriteSnapshot(new Snapshot("InitFailed"));
                 return 0;
             }
@@ -73,7 +87,6 @@ internal static class Program
                 var personaName = SteamFriends.GetPersonaName();
                 TryGetAvatar(steamIdObj, out var avatarRgba, out var avatarWidth, out var avatarHeight);
 
-                // Get ticket and immediately exchange it with the backend while SteamAPI is still running.
                 var ticketHex = TryGetAuthTicket(out var authTicketStatus);
                 if (ticketHex == null)
                 {
@@ -103,15 +116,104 @@ internal static class Program
         }
     }
 
+    private static HttpClient CreateBouncyCastleHttpClient(string baseUrl, TimeSpan timeout)
+    {
+        var socketsHandler = new SocketsHttpHandler
+        {
+            ConnectCallback = async (context, cancellationToken) =>
+            {
+                var socket = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+                try
+                {
+                    await socket.ConnectAsync(context.DnsEndPoint, cancellationToken).ConfigureAwait(false);
+                    var rawStream = new NetworkStream(socket, ownsSocket: true);
+                    if (context.DnsEndPoint.Port != 443)
+                        return rawStream;
+
+                    var tlsProtocol = new TlsClientProtocol(rawStream);
+                    tlsProtocol.Connect(new SimpleBcTlsClient(context.DnsEndPoint.Host));
+                    return tlsProtocol.Stream;
+                }
+                catch
+                {
+                    socket.Dispose();
+                    throw;
+                }
+            }
+        };
+
+        var rewriteHandler = new HttpsToPreWrappedHttpHandler(socketsHandler);
+        return new HttpClient(rewriteHandler, disposeHandler: true)
+        {
+            BaseAddress = new Uri(baseUrl),
+            Timeout = timeout
+        };
+    }
+
+    private sealed class HttpsToPreWrappedHttpHandler : DelegatingHandler
+    {
+        public HttpsToPreWrappedHttpHandler(HttpMessageHandler innerHandler) : base(innerHandler) { }
+
+        private static void RewriteHttps(HttpRequestMessage request)
+        {
+            if (request.RequestUri is { } uri &&
+                string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase))
+            {
+                request.Headers.Host ??= uri.IsDefaultPort ? uri.Host : $"{uri.Host}:{uri.Port}";
+                request.RequestUri = new UriBuilder(uri)
+                {
+                    Scheme = Uri.UriSchemeHttp,
+                    Port = uri.IsDefaultPort ? 443 : uri.Port
+                }.Uri;
+            }
+        }
+
+        protected override HttpResponseMessage Send(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RewriteHttps(request);
+            return base.Send(request, cancellationToken);
+        }
+
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            RewriteHttps(request);
+            return base.SendAsync(request, cancellationToken);
+        }
+    }
+
+    private sealed class SimpleBcTlsClient : DefaultTlsClient
+    {
+        private readonly string _host;
+
+        public SimpleBcTlsClient(string host) : base(new BcTlsCrypto(new SecureRandom()))
+        {
+            _host = host;
+        }
+
+        protected override ProtocolVersion[] GetSupportedVersions() =>
+            ProtocolVersion.TLSv13.DownTo(ProtocolVersion.TLSv12);
+
+        protected override IList<ServerName> GetSniServerNames() =>
+            new List<ServerName> { new(NameType.host_name, Encoding.ASCII.GetBytes(_host)) };
+
+        public override TlsAuthentication GetAuthentication() => new AcceptAllTlsAuth();
+    }
+
+    private sealed class AcceptAllTlsAuth : TlsAuthentication
+    {
+        public void NotifyServerCertificate(TlsServerCertificate serverCertificate) { }
+        public TlsCredentials? GetClientCredentials(CertificateRequest certificateRequest) => null;
+    }
+
     private static string? ExchangeForBackendToken(string ticketHex, string hwid)
     {
         try
         {
-            using var http = new HttpClient { BaseAddress = new Uri(BackendBaseUrl), Timeout = TimeSpan.FromSeconds(4) };
+            using var http = CreateBouncyCastleHttpClient(BackendBaseUrl, TimeSpan.FromSeconds(15));
             var url = "v1/auth/steam/steam_session_ticket?ticket=" + Uri.EscapeDataString(ticketHex)
                       + "&hwid=" + Uri.EscapeDataString(hwid);
             using var request = new HttpRequestMessage(HttpMethod.Post, url);
-            using var response = http.Send(request);
+            using var response = http.SendAsync(request).GetAwaiter().GetResult();
             if (!response.IsSuccessStatusCode)
             {
                 Log("warn", $"Backend token exchange HTTP error: {(int)response.StatusCode} {response.StatusCode}.");
@@ -130,7 +232,7 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            Log("error", $"Backend token exchange threw: {ex.GetType().Name}: {ex.Message}");
+            Log("error", $"Backend token exchange threw: {ex.GetType().Name}: {ex.Message} | Inner: {ex.InnerException?.GetType().Name}: {ex.InnerException?.Message}");
             return null;
         }
     }
@@ -252,15 +354,10 @@ internal static class Program
         Console.WriteLine(JsonSerializer.Serialize(snapshot, SnapshotJsonContext.Default.Snapshot));
     }
 
-    /// <summary>
-    /// Writes a structured log line to stderr. The main process reads bridge stderr
-    /// and forwards it to AppLog (and thus to Faro). Format: [LEVEL] message
-    /// </summary>
     private static void Log(string level, string message)
     {
         Console.Error.WriteLine($"[{level.ToUpperInvariant()}] {message}");
     }
-
 }
 
 internal sealed record Snapshot(

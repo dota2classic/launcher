@@ -9,6 +9,7 @@ obj/
 *.sln.docstates
 *.swp
 *.tmp
+*.bak
 
 # Visual Studio / VS Code
 .vs/
@@ -26,16 +27,28 @@ $RECYCLE.BIN/
 
 # Steam runtime artifacts
 steam_api.dll
+steamclient.dll
+steamclient64.dll
 
-# Logs
+# Logs & crash dumps
 *.log
+*.dmp
 
 # Component preview screenshots
 tools/screenshots/
 
 # Local dev utilities (not for repo)
 tools/reset-settings.ps1
+p.py
 
 # Optional: ignore sanitized OpenAPI artifacts if regenerated
 # api-openapi.sanitized.json
 .claude/
+
+out/
+d2c-win7.zip
+d2c-win7.tar.gz
+
+chat.mhtml
+chat_utf8.txt
+/System.Diagnostics.DiagnosticSource.dll

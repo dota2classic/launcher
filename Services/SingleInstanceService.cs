@@ -116,7 +116,7 @@ public sealed class SingleInstanceService : IDisposable
             try
             {
                 using var reader = new StreamReader(server);
-                var message = await reader.ReadToEndAsync(ct).ConfigureAwait(false);
+                var message = await reader.ReadToEndAsync().WaitAsync(ct).ConfigureAwait(false);
                 if (!string.IsNullOrWhiteSpace(message))
                 {
                     AppLog.Info($"[SingleInstance] received message: {message}");

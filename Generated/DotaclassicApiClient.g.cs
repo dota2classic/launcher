@@ -14620,7 +14620,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("ruleType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RuleType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RuleType RuleType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -14689,7 +14689,7 @@ namespace d2c_launcher.Api
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("ruleType")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RuleType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RuleType RuleType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("parent")]
@@ -14767,7 +14767,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("ruleType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RuleType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RuleType RuleType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -14886,7 +14886,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("role")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Role>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Role Role { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("endTime")]
@@ -14910,7 +14910,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("connection")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UserConnectionDtoConnection>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public UserConnectionDtoConnection Connection { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("externalId")]
@@ -14952,7 +14952,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UserProfileDecorationType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public UserProfileDecorationType Type { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -15443,7 +15443,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("recordType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RecordType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RecordType RecordType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("player")]
@@ -15882,7 +15882,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("threadType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ThreadType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ThreadType ThreadType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("externalId")]
@@ -15924,7 +15924,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("notificationType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<NotificationType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public NotificationType NotificationType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -15948,7 +15948,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("entityType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<NotificationDtoEntityType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public NotificationDtoEntityType EntityType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("entityId")]
@@ -16167,12 +16167,12 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("quality")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ItemQuality>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ItemQuality Quality { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("rarity")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ItemRarity>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ItemRarity Rarity { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("marketHashName")]
@@ -17181,17 +17181,17 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("map")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Dota_Map>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Dota_Map Map { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("patch")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DotaPatch>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public DotaPatch Patch { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("region")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Region>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Region Region { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -17314,15 +17314,15 @@ namespace d2c_launcher.Api
         public double GameMode { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("map")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Dota_Map>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Dota_Map Map { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("region")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Region>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Region Region { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("patch")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DotaPatch>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public DotaPatch Patch { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("password")]
@@ -17371,7 +17371,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("action")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LobbyUpdateTypeAction>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public LobbyUpdateTypeAction Action { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("lobbyId")]
@@ -17509,12 +17509,12 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("dota_map")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Dota_Map>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Dota_Map Dota_map { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("patch")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DotaPatch>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public DotaPatch Patch { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("queueDurations")]
@@ -17761,7 +17761,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("connection")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ConnectionDtoConnection>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ConnectionDtoConnection Connection { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("avatar")]
@@ -18135,7 +18135,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("aspect")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PlayerAspect>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public PlayerAspect Aspect { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("count")]
@@ -18620,7 +18620,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("threadType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ThreadType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ThreadType ThreadType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -18780,7 +18780,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("threadType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ThreadType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public ThreadType ThreadType { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("title")]
@@ -18952,7 +18952,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RegistrationPlayerDtoState>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RegistrationPlayerDtoState State { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
@@ -18979,7 +18979,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RegistrationDtoState>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public RegistrationDtoState State { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("title")]
@@ -19024,12 +19024,12 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TournamentStatus>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public TournamentStatus Status { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("strategy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BracketType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public BracketType Strategy { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("gameMode")]
@@ -19170,7 +19170,7 @@ namespace d2c_launcher.Api
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("result")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<OpponentResult>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public OpponentResult Result { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -19533,7 +19533,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("strategy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BracketType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public BracketType Strategy { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("gameMode")]
@@ -19605,7 +19605,7 @@ namespace d2c_launcher.Api
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("strategy")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BracketType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public BracketType Strategy { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("gameMode")]
@@ -19869,7 +19869,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("version")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Dota2Version>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Dota2Version Version { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("roomId")]
@@ -20028,12 +20028,12 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("dotaMap")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Dota_Map>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Dota_Map DotaMap { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("patch")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DotaPatch>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public DotaPatch Patch { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("enabled")]
@@ -20062,7 +20062,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("role")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Role>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Role Role { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("steam_id")]
@@ -20089,7 +20089,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("role")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Role>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public Role Role { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("end_time")]
@@ -20319,7 +20319,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("aspect")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PlayerAspect>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public PlayerAspect Aspect { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("steamId")]
@@ -20346,7 +20346,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UserProfileDecorationType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public UserProfileDecorationType Type { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("imageKey")]
@@ -20374,7 +20374,7 @@ namespace d2c_launcher.Api
 
         [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UserProfileDecorationType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public UserProfileDecorationType Type { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("id")]
@@ -20396,7 +20396,7 @@ namespace d2c_launcher.Api
     {
 
         [System.Text.Json.Serialization.JsonPropertyName("type")]
-        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UserProfileDecorationType>))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter))]
         public UserProfileDecorationType Type { get; set; }
 
         [System.Text.Json.Serialization.JsonPropertyName("imageKey")]

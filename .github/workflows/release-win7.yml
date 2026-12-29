@@ -1,0 +1,77 @@
+name: Release Windows 7 (net6.0-windows)
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Resolve version
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish SteamBridge and d2c-launcher (win-x64, self-contained)
+        run: |
+          dotnet publish SteamBridge/SteamBridge.csproj \
+            -c Release \
+            -r win-x64 \
+            --self-contained true \
+            -p:EnableWindowsTargeting=true \
+            -o out/win7
+
+          dotnet publish d2c-launcher.csproj \
+            -c Release \
+            -r win-x64 \
+            --self-contained true \
+            -p:EnableWindowsTargeting=true \
+            -o out/win7
+
+          cp "$HOME/.nuget/packages/system.diagnostics.diagnosticsource/8.0.1/lib/net6.0/System.Diagnostics.DiagnosticSource.dll" out/win7/
+
+      - name: Pack Velopack release (win7-x64)
+        run: |
+          dotnet tool install -g vpk
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          vpk pack \
+            -u d2c-launcher-win7 \
+            -v "${{ steps.ver.outputs.version }}" \
+            -p out/win7 \
+            -e d2c-launcher.exe \
+            -r win7-x64 \
+            -o releases
+
+      - name: Create portable zip
+        run: |
+          cd out/win7 && zip -r "../../releases/d2c-launcher-win7-${{ steps.ver.outputs.version }}-portable.zip" . && cd ../..
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: v${{ steps.ver.outputs.version }} (Windows 7)
+          files: releases/*

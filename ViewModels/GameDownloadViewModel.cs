@@ -138,7 +138,9 @@ public partial class GameDownloadViewModel : ViewModelBase
 
         try
         {
-            await RunDefenderPhaseAsync();
+            if (OperatingSystem.IsWindowsVersionAtLeast(6, 2))
+                await RunDefenderPhaseAsync();
+
             await DeleteRemovedPackagesAsync();
             var remoteManifestSet = await FetchInstalledPackageManifestsAsync();
             var packages = remoteManifestSet.Packages;

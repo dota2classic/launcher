@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Threading.Tasks;
 using d2c_launcher.Util;
 using SocketIOClient;
 using SocketIOClient.Transport;
+using SocketIOClient.Transport.Http;
 
 namespace d2c_launcher.Services;
 
@@ -25,9 +27,9 @@ public sealed class RealSocket : ISocket
         var options = new SocketIOOptions
         {
             Path = path,
-            Transport = TransportProtocol.WebSocket,
-            AutoUpgrade = true,
-            ConnectionTimeout = TimeSpan.FromSeconds(10),
+            Transport = TransportProtocol.Polling,
+            AutoUpgrade = false,
+            ConnectionTimeout = TimeSpan.FromSeconds(15),
             Auth = new Dictionary<string, string>
             {
                 ["token"] = token,
@@ -35,7 +37,16 @@ public sealed class RealSocket : ISocket
             }
         };
 
-        _socket = new SocketIOClient.SocketIO(origin, options);
+        var sIoHttp = new DefaultHttpClient();
+        typeof(DefaultHttpClient)
+            .GetField("_httpClient", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?.SetValue(sIoHttp, LauncherHttp.Create(TimeSpan.FromSeconds(30)));
+
+        _socket = new SocketIOClient.SocketIO(origin, options)
+        {
+            HttpClient = sIoHttp
+        };
+
         _socket.OnConnected += (s, e) => OnConnected?.Invoke(s, e);
         _socket.OnDisconnected += (s, e) => OnDisconnected?.Invoke(s, e);
     }

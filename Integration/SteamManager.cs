@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Runtime.Versioning;
 using System.Text.Json;
 using System.Threading;
@@ -306,9 +307,13 @@ public class SteamManager : ISteamManager
             return null;
         }
 
+        var jsonLine = output
+            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .LastOrDefault(l => l.StartsWith('{') && l.EndsWith('}')) ?? output;
+
         try
         {
-            return JsonSerializer.Deserialize<SteamSnapshot>(output);
+            return JsonSerializer.Deserialize<SteamSnapshot>(jsonLine);
         }
         catch (Exception ex)
         {

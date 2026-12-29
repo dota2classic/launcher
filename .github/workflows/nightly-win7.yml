@@ -1,0 +1,68 @@
+name: Nightly Windows 7 Build
+
+on:
+  push:
+    branches:
+      - win7-net6
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-win7
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Ensure zip is installed
+        run: command -v zip >/dev/null 2>&1 || (sudo apt-get update && sudo apt-get install -y zip)
+
+      - name: Publish and package Windows 7 bundle
+        run: |
+          rm -rf out/win7
+          dotnet publish d2c-launcher.csproj \
+            -c Release \
+            -r win-x64 \
+            --self-contained true \
+            -p:EnableWindowsTargeting=true \
+            -o out/win7
+          test -f d2c-win7.zip
+
+      - name: Update nightly tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git tag -fa nightly -m "Nightly build for Windows 7 SP1 x64 (${GITHUB_SHA::7})"
+          git push origin nightly --force
+
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release upload nightly d2c-win7.zip --clobber
+            gh release edit nightly \
+              --prerelease \
+              --title "Nightly (Windows 7 SP1 x64)" \
+              --notes "Автоматическая сборка из ветки win7-net6 (${GITHUB_SHA::7}). Для d2c-launcher.exe VxKex не требуется; включите VxKex только в свойствах d2c-steam-bridge.exe."
+          else
+            gh release create nightly d2c-win7.zip \
+              --prerelease \
+              --title "Nightly (Windows 7 SP1 x64)" \
+              --notes "Автоматическая сборка из ветки win7-net6 (${GITHUB_SHA::7}). Для d2c-launcher.exe VxKex не требуется; включите VxKex только в свойствах d2c-steam-bridge.exe."
+          fi

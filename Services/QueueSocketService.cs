@@ -197,7 +197,7 @@ public sealed class QueueSocketService : IQueueSocketService
 public sealed record QueueStateMessage(
     [property: JsonPropertyName("mode")] MatchmakingMode Mode,
     [property: JsonPropertyName("version")]
-    [property: JsonConverter(typeof(JsonStringEnumConverter<Dota2Version>))] Dota2Version Version,
+    [property: JsonConverter(typeof(JsonStringEnumConverter))] Dota2Version Version,
     [property: JsonPropertyName("inQueue")] int InQueue);
 
 public sealed record PlayerQueueStateMessage(
@@ -231,7 +231,7 @@ public enum DeclineReason
 public sealed record PlayerDeclineGameMessage(
     [property: JsonPropertyName("mode")] MatchmakingMode Mode,
     [property: JsonPropertyName("reason")]
-    [property: JsonConverter(typeof(JsonStringEnumConverter<DeclineReason>))] DeclineReason Reason);
+    [property: JsonConverter(typeof(JsonStringEnumConverter))] DeclineReason Reason);
 
 public sealed record PlayerGameStateMessage(
     [property: JsonPropertyName("serverUrl")] string ServerUrl,
@@ -260,7 +260,7 @@ public sealed record OnlineUpdateMessage(
 public sealed record PleaseEnterQueueMessage(
     [property: JsonPropertyName("mode")] MatchmakingMode Mode,
     [property: JsonPropertyName("version")]
-    [property: JsonConverter(typeof(JsonStringEnumConverter<Dota2Version>))] Dota2Version Version,
+    [property: JsonConverter(typeof(JsonStringEnumConverter))] Dota2Version Version,
     [property: JsonPropertyName("inQueue")] int InQueue);
 
 public sealed record NotificationCreatedMessage(

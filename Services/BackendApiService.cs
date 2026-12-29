@@ -345,7 +345,7 @@ public sealed class BackendApiService : IBackendApiService, IDisposable
         var dataBuffer = new StringBuilder();
         while (!cancellationToken.IsCancellationRequested)
         {
-            var line = await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false);
+            var line = await reader.ReadLineAsync().WaitAsync(cancellationToken).ConfigureAwait(false);
             if (line == null) break; // stream ended
 
             if (line.StartsWith("data:", StringComparison.Ordinal))

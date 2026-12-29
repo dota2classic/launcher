@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>d2c-steam-bridge</AssemblyName>
@@ -9,6 +10,8 @@
 
   <ItemGroup>
     <PackageReference Include="Steamworks.NET" Version="2024.8.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
     <Content Include="..\steam_api64.dll" Link="steam_api64.dll" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\steam_appid.txt" Link="steam_appid.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -66,9 +66,10 @@ public sealed class ChatMessageStream : IChatMessageStream
             }
             catch (Exception ex)
             {
-                if (ex is not HttpIOException)
+                if (ex is not System.IO.IOException && ex.InnerException is not System.IO.IOException)
                     AppLog.Error($"Chat SSE disconnected: {ex.Message}", ex);
             }
+
             try { await Task.Delay(3000, ct).ConfigureAwait(false); }
             catch (OperationCanceledException) { break; }
         }

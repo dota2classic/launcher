@@ -2,11 +2,13 @@
   <PropertyGroup>
     <OutputType Condition="'$(Configuration)' == 'Debug'">Exe</OutputType>
     <OutputType Condition="'$(Configuration)' != 'Debug'">WinExe</OutputType>
-    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
-    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>  </PropertyGroup>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\Locales\ru.json" />
@@ -36,16 +38,18 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.1" />
     <PackageReference Include="DialogHost.Avalonia" Version="0.9.0" />
     <PackageReference Include="Material.Icons.Avalonia" Version="3.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="6.0.1" />
     <PackageReference Include="NAudio.Core" Version="2.2.1" />
     <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
     <PackageReference Include="SocketIOClient" Version="3.1.1" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.4.0" />
     <PackageReference Include="Steamworks.NET" Version="2024.8.0" />
-    <PackageReference Include="System.Management" Version="9.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="System.Diagnostics.DiagnosticSource" Version="8.0.1" />
+    <PackageReference Include="System.Management" Version="6.0.2" />
     <PackageReference Include="System.Drawing.Common" Version="4.7.2" />
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
     <PackageReference Include="Avalonia.Labs.Gif" Version="11.3.1" />
-    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.2" />
     <PackageReference Include="Velopack" Version="0.0.1251" />
   </ItemGroup>
 
@@ -55,8 +59,28 @@
 
   <Target Name="CopySteamBridgeOutput" AfterTargets="Build">
     <ItemGroup>
-      <SteamBridgeFiles Include="SteamBridge\bin\$(Configuration)\net10.0\d2c-steam-bridge.*" />
+      <SteamBridgeFiles Include="SteamBridge\bin\$(Configuration)\net6.0-windows\d2c-steam-bridge.*" />
     </ItemGroup>
     <Copy SourceFiles="@(SteamBridgeFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
+
+  <Target Name="PackageWin7Bundle"
+          AfterTargets="Publish"
+          Condition="'$(RuntimeIdentifier)' == 'win-x64' And '$(SkipWin7Bundle)' != 'true'">
+    <PropertyGroup>
+      <DiagSourceDll>$(NuGetPackageRoot)system.diagnostics.diagnosticsource\8.0.1\lib\net6.0\System.Diagnostics.DiagnosticSource.dll</DiagSourceDll>
+    </PropertyGroup>
+    <MSBuild Projects="$(MSBuildThisFileDirectory)SteamBridge\SteamBridge.csproj"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);RuntimeIdentifier=$(RuntimeIdentifier);SelfContained=$(SelfContained);EnableWindowsTargeting=true;PublishDir=$(PublishDir);SkipWin7Bundle=true" />
+    <Copy SourceFiles="$(DiagSourceDll)"
+          DestinationFolder="$(PublishDir)"
+          OverwriteReadOnlyFiles="true"
+          Condition="Exists('$(DiagSourceDll)')" />
+    <Exec Command="python3 &quot;$(MSBuildThisFileDirectory)patch-win7-time.py&quot; &quot;$(PublishDir)&quot;" />
+    <Delete Files="$(MSBuildThisFileDirectory)d2c-win7.zip" />
+    <Exec WorkingDirectory="$(PublishDir)"
+          Command="zip -r &quot;$(MSBuildThisFileDirectory)d2c-win7.zip&quot; ." />
+  </Target>
+
 </Project>

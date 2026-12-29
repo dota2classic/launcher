@@ -1,11 +1,13 @@
 using System;
-using System.Threading.Tasks;using Velopack;
+using System.Threading.Tasks;
+using Velopack;
 using Velopack.Sources;
 
 namespace d2c_launcher.Services;
 
 public class UpdateService
 {
+    private const string RepoSlug = "M0KOT/d2classoc_launcher";
     private readonly UpdateManager _mgr;
     private UpdateInfo? _pendingUpdate;
 
@@ -13,8 +15,8 @@ public class UpdateService
     {
         var isNightly = settings.Get().NightlyUpdates;
         IUpdateSource source = isNightly
-            ? new SimpleWebSource("https://github.com/dota2classic/launcher/releases/download/nightly/")
-            : new GithubSource("https://github.com/dota2classic/launcher", null, false);
+            ? new SimpleWebSource($"https://github.com{RepoSlug}/releases/download/nightly/")
+            : new GithubSource($"https://github.com{RepoSlug}", null, false);
 
         var options = isNightly
             ? new UpdateOptions { ExplicitChannel = "nightly", AllowVersionDowngrade = true }
